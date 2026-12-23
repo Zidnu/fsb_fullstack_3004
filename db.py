@@ -5,6 +5,13 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
+def a_plus_b(a, b):
+    return a + b
+
+a_plus_b(5, 5)
+a_plus_b(2, 2)
+a_plus_b(4, 1)
+
 load_dotenv()
 
 # postgresql+psycopg2://postgres:salasana@localhost:5433/lainaamo
