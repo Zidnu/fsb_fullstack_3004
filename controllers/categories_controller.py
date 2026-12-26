@@ -1,13 +1,9 @@
-from sqlalchemy.orm import Session
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
 from starlette import status
 
-import dtos
-import models
-from db import get_db
-from dtos.categories import CreateCategoryReq, CategoryDto
+from dtos.categories import CategoryDto, CreateCategoryReq
 from factories.services import create_category_service
 from services.abc_categories_service import ABCCategoryService
 
@@ -22,10 +18,10 @@ def create_category(_service: CategoryServ, req: CreateCategoryReq) -> CategoryD
     return CategoryDto.model_validate(category)
 
 
-@router.get('/')
-def get_all(_repository: Session = Depends(get_db)):
+#@router.get('/')
+#def get_all(_repository: Session = Depends(get_db)):
     # cur.execute("SELECT * FROM categories")
     # categories = cur.fetchall()
-    _qry = _repository.query(models.Category)
-    categories = _qry.all()
-    return categories
+ #   _qry = _repository.query(models.Category)
+  #  categories = _qry.all()
+   # return categories
