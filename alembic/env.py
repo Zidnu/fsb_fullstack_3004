@@ -1,8 +1,7 @@
 from logging.config import fileConfig
 
 from dotenv import load_dotenv
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
+from sqlalchemy import engine_from_config, pool
 
 from alembic import context
 
@@ -15,14 +14,16 @@ config = context.config
 
 import os
 
-import models
+from dotenv import load_dotenv
+
+import models  # noqa: F401
 from db import Base
 
 load_dotenv()
 
 # Luetaan tietokannan osoite samasta paikasta kuin sovelluskin lukee sen.
 # Näin testit eivät voi vahingossa ajaa migraatioita väärään kantaan.
-config.set_main_option('sqlalchemy.url', os.getenv('DATABASE_URL'))
+config.set_main_option('sqlalchemy.url', os.getenv('DATABASE_URL', ""))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
