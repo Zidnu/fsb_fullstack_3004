@@ -5,17 +5,17 @@ Revises: 82c36c829592
 Create Date: 2026-12-28 22:36:10.316404
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '38d419cf7883'
-down_revision: Union[str, Sequence[str], None] = '82c36c829592'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = '82c36c829592'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
