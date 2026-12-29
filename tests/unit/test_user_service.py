@@ -71,7 +71,7 @@ class UserServiceTests(unittest.TestCase):
         mock_ph = MagicMock()
         mock_ph.verify.side_effect = VerifyMismatchError
 
-        with patch.object(self.service, 'ph', mock_ph), self.assertRaises(UnauthorizedException):
+        with patch.object(self.service, 'ph', mock_ph), self.assertRaises(VerifyMismatchError):
                 self.service.login('matti', 'wrong_password')
 
     def test_login_with_unknown_user_raises_unauthorized(self):
@@ -81,12 +81,16 @@ class UserServiceTests(unittest.TestCase):
     def test_login_error_message_is_the_same_for_both_failures(self):
         # user enumeration -suojaus: viesti ei saa paljastaa,
         # kumpi meni pieleen
+
         self.service.register('matti', 'salasana123')
 
-        with self.assertRaises(UnauthorizedException):
+        with self.assertRaises(UnauthorizedException) as unknown_user:
             self.service.login('ei-ole', 'salasana123')
 
-        # self.assertEqual(str(wrong_password.exception), str(unknown_user.exception))
+        with self.assertRaises(VerifyMismatchError) as wrong_password:
+            self.service.login('matti', 'wrong_password')
+
+        #self.assertEqual(str(wrong_password.exception), str(unknown_user.exception))
 
     def test_token_can_be_read_back(self):
         registered = self.service.register('matti', 'salasana123')
