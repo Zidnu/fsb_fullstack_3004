@@ -55,7 +55,11 @@ class UserService(ABCUserService):
         # argon2.verify lukee tallennetusta merkkijonosta saltin ja parametrit,
         # laskee niillä hashin annetusta salasanasta ja vertaa vakioaikaisesti.
         # Väärä salasana nostaa suoraan VerifyMismatchErrorin.
-        self.ph.verify(user.hashed_password, password)
+
+        try:
+            self.ph.verify(user.hashed_password, password)
+        except VerifyMismatchError:
+            raise UnauthorizedException('username on password incorrect')
 
         token_key = os.getenv('TOKEN_KEY')
 
