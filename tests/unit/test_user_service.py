@@ -1,16 +1,15 @@
 
 import unittest
+from unittest.mock import MagicMock, patch
 
+from argon2.exceptions import VerifyMismatchError
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from custom_exceptions.conflict_exception import ConflictException
 from custom_exceptions.unauthorized_exception import UnauthorizedException
-from argon2.exceptions import VerifyMismatchError
 from db import Base
 from services.user_service import UserService
-from mock import patch
-from unittest.mock import patch, MagicMock
 
 
 class UserServiceTests(unittest.TestCase):
