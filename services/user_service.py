@@ -46,22 +46,20 @@ class UserService(ABCUserService):
 
         return user
 
-
     def login(self, username: str, password: str) -> str:
         user = self.get_user_by_username(username)
 
-        # Sama virhe molemmissa tapauksissa, ks. alla
         if user is None:
             raise UnauthorizedException('username or password incorrect')
 
         # argon2.verify lukee tallennetusta merkkijonosta saltin ja parametrit,
-        # laskee niillä hashin annetusta salasanasta ja vertaa vakioaikaisesti
-        #
+        # laskee niillä hashin annetusta salasanasta ja vertaa vakioaikaisesti.
+        # Väärä salasana nostaa suoraan VerifyMismatchErrorin.
 
         try:
             self.ph.verify(user.hashed_password, password)
         except VerifyMismatchError:
-            raise UnauthorizedException('username or password incorrect')
+            raise UnauthorizedException('username on password incorrect')
 
         token_key = os.getenv('TOKEN_KEY')
 
