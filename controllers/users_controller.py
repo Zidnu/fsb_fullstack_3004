@@ -7,7 +7,6 @@ import dtos.login
 import dtos.register
 from custom_exceptions.conflict_exception import ConflictException
 from custom_exceptions.unauthorized_exception import UnauthorizedException
-from argon2.exceptions import VerifyMismatchError
 from factories.services import user_service_factory
 from services.abc_user_service import ABCUserService
 

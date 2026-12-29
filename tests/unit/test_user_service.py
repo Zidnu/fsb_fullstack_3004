@@ -84,10 +84,10 @@ class UserServiceTests(unittest.TestCase):
 
         self.service.register('matti', 'salasana123')
 
-        with self.assertRaises(UnauthorizedException) as unknown_user:
+        with self.assertRaises(UnauthorizedException):
             self.service.login('ei-ole', 'salasana123')
 
-        with self.assertRaises(VerifyMismatchError) as wrong_password:
+        with self.assertRaises(VerifyMismatchError):
             self.service.login('matti', 'wrong_password')
 
         #self.assertEqual(str(wrong_password.exception), str(unknown_user.exception))
