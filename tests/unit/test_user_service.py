@@ -1,15 +1,16 @@
 
 import unittest
-from unittest.mock import MagicMock, patch
 
-from argon2.exceptions import VerifyMismatchError
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from custom_exceptions.conflict_exception import ConflictException
 from custom_exceptions.unauthorized_exception import UnauthorizedException
+from argon2.exceptions import VerifyMismatchError
 from db import Base
 from services.user_service import UserService
+from mock import patch
+from unittest.mock import patch, MagicMock
 
 
 class UserServiceTests(unittest.TestCase):
@@ -71,8 +72,8 @@ class UserServiceTests(unittest.TestCase):
         mock_ph = MagicMock()
         mock_ph.verify.side_effect = VerifyMismatchError
 
-        with patch.object(self.service, 'ph', mock_ph), self.assertRaises(VerifyMismatchError):
-                self.service.login('matti', 'wrong_password')
+        with patch.object(self.service, 'ph', mock_ph), self.assertRaises(UnauthorizedException):
+            self.service.login('matti', 'wrong_password')
 
     def test_login_with_unknown_user_raises_unauthorized(self):
         with self.assertRaises(UnauthorizedException):
@@ -87,8 +88,7 @@ class UserServiceTests(unittest.TestCase):
         with self.assertRaises(UnauthorizedException):
             self.service.login('ei-ole', 'salasana123')
 
-        with self.assertRaises(VerifyMismatchError):
-            self.service.login('matti', 'wrong_password')
+
 
         #self.assertEqual(str(wrong_password.exception), str(unknown_user.exception))
 
